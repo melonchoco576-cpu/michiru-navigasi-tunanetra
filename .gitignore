@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.env
+.DS_Store
+mlruns/
+mlops/mlflow.db
+*.pt
+*.pth
+*.onnx
+*.bin
+*.wav

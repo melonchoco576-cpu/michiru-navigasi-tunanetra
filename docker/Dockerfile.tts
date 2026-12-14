@@ -1,0 +1,18 @@
+# Stage 1: Builder
+FROM python:3.11-slim AS builder
+WORKDIR /build
+COPY docker/requirements.tts.txt .
+RUN pip install --no-cache-dir --prefix=/install -r requirements.tts.txt
+
+# Stage 2: Runtime (Non-Root)
+FROM python:3.11-slim
+RUN useradd --create-home --shell /bin/bash appuser
+WORKDIR /app
+COPY --from=builder /install /usr/local
+COPY app/tts_service/tts_service.py /app/tts_service.py
+COPY app/tts_service/piper_models /app/piper_models
+
+ENV PIPER_MODEL_DIR=/app/piper_models
+USER appuser
+EXPOSE 8004
+CMD ["uvicorn", "tts_service:app", "--host", "0.0.0.0", "--port", "8004"]

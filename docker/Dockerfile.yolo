@@ -1,0 +1,23 @@
+# Stage 1: Builder
+FROM python:3.11-slim AS builder
+WORKDIR /build
+COPY docker/requirements.yolo.txt .
+RUN pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu torch torchvision && \
+    pip install --no-cache-dir --prefix=/install -r requirements.yolo.txt
+
+# Stage 2: Runtime (Non-Root)
+FROM python:3.11-slim
+RUN apt-get update && apt-get install -y --no-install-recommends libgl1 libglib2.0-0 && \
+    rm -rf /var/lib/apt/lists/* && \
+    useradd --create-home --shell /bin/bash appuser
+WORKDIR /app
+COPY --from=builder /usr/local/lib/python3.11/site-packages /usr/local/lib/python3.11/site-packages
+COPY --from=builder /install /usr/local
+COPY app/yolo_service/yolo_service.py /app/yolo_service.py
+COPY model/best.pt /app/model/best.pt
+
+ENV YOLO_MODEL_PATH=/app/model/best.pt
+ENV YOLO_CONFIG_DIR=/tmp/Ultralytics
+USER appuser
+EXPOSE 8002
+CMD ["uvicorn", "yolo_service:app", "--host", "0.0.0.0", "--port", "8002"]

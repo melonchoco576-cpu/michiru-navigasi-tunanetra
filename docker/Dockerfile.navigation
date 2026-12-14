@@ -1,0 +1,17 @@
+# Stage 1: Builder
+FROM python:3.11-slim AS builder
+WORKDIR /build
+COPY docker/requirements.navigation.txt .
+RUN pip install --no-cache-dir --prefix=/install -r requirements.navigation.txt
+
+# Stage 2: Runtime (Non-Root)
+FROM python:3.11-slim
+RUN useradd --create-home --shell /bin/bash appuser
+WORKDIR /app
+COPY --from=builder /install /usr/local
+COPY app/navigation_service/position_action.py /app/position_action.py
+COPY app/navigation_service/navigation_service.py /app/navigation_service.py
+
+USER appuser
+EXPOSE 8003
+CMD ["uvicorn", "navigation_service:app", "--host", "0.0.0.0", "--port", "8003"]

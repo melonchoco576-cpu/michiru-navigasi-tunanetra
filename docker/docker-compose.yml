@@ -1,0 +1,59 @@
+services:
+  yolo-service:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.yolo
+    container_name: navigasi-yolo
+    ports:
+      - "8002:8002"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8002/health/ready')"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  navigation-service:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.navigation
+    container_name: navigasi-logic
+    ports:
+      - "8003:8003"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8003/health/ready')"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  tts-service:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.tts
+    container_name: navigasi-tts
+    ports:
+      - "8004:8004"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8004/health/ready')"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  gateway-service:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.gateway
+    container_name: navigasi-gateway
+    ports:
+      - "8001:8001"
+    environment:
+      - YOLO_SERVICE_URL=http://yolo-service:8002
+      - NAVIGATION_SERVICE_URL=http://navigation-service:8003
+      - TTS_SERVICE_URL=http://tts-service:8004
+    depends_on:
+      yolo-service:
+        condition: service_healthy
+      navigation-service:
+        condition: service_healthy
+      tts-service:
+        condition: service_healthy
+        

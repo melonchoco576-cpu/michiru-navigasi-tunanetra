@@ -1,0 +1,41 @@
+[
+  {
+    "skenario": "1. Beban Rendah (1 User)",
+    "total_request": 10,
+    "concurrency": 1,
+    "sukses": 1,
+    "gagal": 9,
+    "success_rate_persen": 10.0,
+    "throughput_rps": 0.12,
+    "latency_p50_ms": 6936.21,
+    "latency_p95_ms": 23392.48,
+    "latency_p99_ms": 23392.48,
+    "kubectl_top_pods": "NAME                                  CPU(cores)   MEMORY(bytes)   \ngateway-service-5c9d594b85-fvkfb      4m           43Mi            \nnavigation-service-58bdb4c659-kp2gg   5m           49Mi            \ntts-service-c865c64ff-vcc2v           227m         296Mi           \nyolo-service-696bf456b5-jv2t4         514m         410Mi"
+  },
+  {
+    "skenario": "2. Beban Sedang (3 User Simultan)",
+    "total_request": 24,
+    "concurrency": 3,
+    "sukses": 0,
+    "gagal": 24,
+    "success_rate_persen": 0.0,
+    "throughput_rps": 1.47,
+    "latency_p50_ms": 2044.15,
+    "latency_p95_ms": 2066.51,
+    "latency_p99_ms": 2067.24,
+    "kubectl_top_pods": "NAME                                  CPU(cores)   MEMORY(bytes)   \ngateway-service-5c9d594b85-fvkfb      4m           43Mi            \nnavigation-service-58bdb4c659-kp2gg   5m           49Mi            \ntts-service-c865c64ff-vcc2v           227m         296Mi           \nyolo-service-696bf456b5-jv2t4         514m         410Mi"
+  },
+  {
+    "skenario": "3. Beban Tinggi (6 User Simultan)",
+    "total_request": 36,
+    "concurrency": 6,
+    "sukses": 0,
+    "gagal": 36,
+    "success_rate_persen": 0.0,
+    "throughput_rps": 2.93,
+    "latency_p50_ms": 2044.83,
+    "latency_p95_ms": 2057.9,
+    "latency_p99_ms": 2058.35,
+    "kubectl_top_pods": "NAME                                  CPU(cores)   MEMORY(bytes)   \ngateway-service-5c9d594b85-fvkfb      142m         48Mi            \nnavigation-service-58bdb4c659-kp2gg   4m           49Mi            \ntts-service-c865c64ff-vcc2v           165m         65Mi            \nyolo-service-696bf456b5-546n6         254m         286Mi           \nyolo-service-696bf456b5-cwxxv         296m         290Mi           \nyolo-service-696bf456b5-jv2t4         231m         398Mi"
+  }
+]
